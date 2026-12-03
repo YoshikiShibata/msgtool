@@ -1,5 +1,5 @@
 // File: StickyNoteEditor.java - last edit:
-// Yoshiki Shibata 5-Oct-2026
+// Yoshiki Shibata 3-Dec-2026
 
 // Copyright (c) 2003, 2025, 2026 by Yoshiki Shibata
 // All rights reserved.
@@ -70,6 +70,7 @@ class StickyNoteEditor extends JFrame {
         fContentPane.setLayout(gridBag);
 
         fTextArea = new StyledTextArea(styledDocument);
+        fTextArea.useRedStrikeThrough();
 
         constraints.fill = GridBagConstraints.BOTH;
         constraints.anchor = GridBagConstraints.WEST;
@@ -403,7 +404,14 @@ class StickyNoteEditor extends JFrame {
 
         public void actionPerformed(ActionEvent e) {
             fTextArea.restoreSelectionForMouseShortCutMenus();
-            fAction.actionPerformed(e);
+            // The event comes from a menu item, so StyledTextAction.getEditor()
+            // would fall back to the last focused text component, which may
+            // belong to another window. Make this editor's text pane the source.
+            // The command is null because, when the source is the editor,
+            // StyledEditorKit actions (font size, family, alignment) parse it
+            // as their value; null makes them use their own value instead.
+            fAction.actionPerformed(new ActionEvent(fTextArea.getTextPane(),
+                    e.getID(), null, e.getWhen(), e.getModifiers()));
             repaint();
         }
 
@@ -433,3 +441,4 @@ class StickyNoteEditor extends JFrame {
 //2.50 : 15-Nov-03 Y.Shibata	created from the old StickNote.java
 //2.61 : 24-Dec-25 Y.Shibata	modified to the standard Swing
 //2.62 :  5-Oct-26 Y.Shibata	added strike-through font style
+//2.63 :  3-Dec-26 Y.Shibata	applied font style menus to this editor's text pane
