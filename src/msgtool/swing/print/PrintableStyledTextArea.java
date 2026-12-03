@@ -1,7 +1,7 @@
 // File: PrintableStyledTextArea.java - last edit:
-// Yoshiki Shibata 12-Mar-00
+// Yoshiki Shibata 3-Dec-26
 
-// Copyright (c) 2000 by Yoshiki Shibata. All rights reserved.
+// Copyright (c) 2000, 2026 by Yoshiki Shibata. All rights reserved.
 
 package msgtool.swing.print;
 
@@ -54,6 +54,8 @@ public class PrintableStyledTextArea implements Printable {
     private StyledTextArea cloneTextArea() {
         StyledDocument styledDocument = fTextArea.getStyledDocument();
         StyledTextArea styledTextArea = new StyledTextArea(styledDocument);
+        if (fTextArea.usesRedStrikeThrough())
+            styledTextArea.useRedStrikeThrough();
         styledTextArea.setBackground(Color.white);
         return styledTextArea;
     }
@@ -65,3 +67,4 @@ public class PrintableStyledTextArea implements Printable {
 
 // LOG
 // 2.44 : 12-Mar-00	Y.Shibata	created.
+// 2.63 :  3-Dec-26	Y.Shibata	kept red strike-through lines when printing

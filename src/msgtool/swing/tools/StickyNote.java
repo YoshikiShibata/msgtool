@@ -1,7 +1,7 @@
 // File: StickyNote.java - last edit:
-// Yoshiki Shibata 15-Nov-03
+// Yoshiki Shibata 3-Dec-26
 
-// Copyright (c) 1999, 2000, 2003 by Yoshiki Shibata
+// Copyright (c) 1999, 2000, 2003, 2026 by Yoshiki Shibata
 // All rights reserved.
 
 package msgtool.swing.tools;
@@ -61,6 +61,7 @@ public class StickyNote extends JWindow {
             fTextArea = StyledTextArea.createStyledTextArea(false);
         else
             fTextArea = new StyledTextArea(styledDocument, false);
+        fTextArea.useRedStrikeThrough();
         fTextArea.setBorder(new StickyBorder());
         constraints.fill = GridBagConstraints.BOTH;
         constraints.anchor = GridBagConstraints.WEST;
@@ -270,3 +271,4 @@ public class StickyNote extends JWindow {
 // 2.43 :  5-Mar-00	Y.Shibata	added setFont()
 // 2.50 : 15-Nov-03 Y.Shibata	moved most code to StickyNoteEditor.
 // 2.51 :  1-Feb-04 Y.Shibata   added toBackAllNotes
+// 2.63 :  3-Dec-26 Y.Shibata	painted strike-through lines in red
