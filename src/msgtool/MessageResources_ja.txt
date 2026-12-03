@@ -1,7 +1,7 @@
-// File: MessageResources.java - last edit:
-// Yoshiki Shibata 18-Jan-04
+// File: MessageResources_ja.txt - last edit:
+// Yoshiki Shibata 3-Dec-26
 
-// Copyright (c) 1997, 1998, 2004 by Yoshiki Shibata. All rights reserved.
+// Copyright (c) 1997, 1998, 2004, 2026 by Yoshiki Shibata. All rights reserved.
 
 package msgtool;
 

@@ -1,7 +1,7 @@
 // File: StickyNote.java - last edit:
 // Yoshiki Shibata 3-Dec-26
 
-// Copyright (c) 1999, 2000, 2003 by Yoshiki Shibata
+// Copyright (c) 1999, 2000, 2003, 2026 by Yoshiki Shibata
 // All rights reserved.
 
 package msgtool.swing.tools;

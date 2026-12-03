@@ -1,7 +1,7 @@
 // File: PrintableStyledTextArea.java - last edit:
 // Yoshiki Shibata 3-Dec-26
 
-// Copyright (c) 2000 by Yoshiki Shibata. All rights reserved.
+// Copyright (c) 2000, 2026 by Yoshiki Shibata. All rights reserved.
 
 package msgtool.swing.print;
 
